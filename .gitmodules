@@ -26,3 +26,6 @@
 [submodule "learning/deepstream_learning/DeepStream-mirror"]
 	path = learning/deepstream_learning/DeepStream-mirror
 	url = https://github.com/NVIDIA/DeepStream
+[submodule "learning/llm_learning/minimind"]
+	path = learning/llm_learning/minimind
+	url = https://github.com/jingyaogong/minimind
