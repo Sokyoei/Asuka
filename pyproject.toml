@@ -75,7 +75,7 @@ llm = [
 ]
 mcp = ["mcp[cli]", "httpx"]
 agent = ["langchain", "langchain-community", "langchain-openai", "langchain-text-splitters"]
-# jupytext convert python to jupyter notebook
+# jupytext convert python to Jupyter notebook
 # ```
 # jupytext --set-formats ipynb,py:percent .\your_python.py
 # ```
