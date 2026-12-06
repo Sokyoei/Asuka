@@ -62,7 +62,7 @@ static char av_error[AV_ERROR_MAX_STRING_SIZE] = {0};
 
 #define AV_CHECK(retcode, message)                                       \
     do {                                                                 \
-        if (retcode != 0)                                                \
+        if ((retcode) != 0)                                                \
             av_log(nullptr, AV_LOG_ERROR, message, av_err2str(retcode)); \
         return EXIT_FAILURE;                                             \
     } while (0)
@@ -72,25 +72,22 @@ static char av_error[AV_ERROR_MAX_STRING_SIZE] = {0};
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 class Media {
 public:
-    Media() {
-        _format_context = avformat_alloc_context();
-        _packet = av_packet_alloc();
-    }
+    Media() : _format_context(avformat_alloc_context()), _packet(av_packet_alloc()) {}
 
     ~Media() {
-        if (_codec_context) {
+        if (_codec_context != nullptr) {
             avcodec_free_context(&_codec_context);
         }
-        if (_format_context) {
+        if (_format_context != nullptr) {
             avformat_close_input(&_format_context);
         }
-        if (_packet) {
+        if (_packet != nullptr) {
             av_packet_free(&_packet);
         }
-        if (_frame) {
+        if (_frame != nullptr) {
             av_frame_free(&_frame);
         }
-        if (_sws_context) {
+        if (_sws_context != nullptr) {
             sws_freeContext(_sws_context);
         }
     }
@@ -120,13 +117,13 @@ public:
 
         // 获取解码器
         const AVCodec* codec = avcodec_find_decoder(_format_context->streams[_video_stream_index]->codecpar->codec_id);
-        if (!codec) {
+        if (codec == nullptr) {
             return false;
         }
 
         // 分配解码器上下文
         _codec_context = avcodec_alloc_context3(codec);
-        if (!_codec_context) {
+        if (_codec_context == nullptr) {
             return false;
         }
 
@@ -143,11 +140,7 @@ public:
 
         // 分配帧
         _frame = av_frame_alloc();
-        if (!_frame) {
-            return false;
-        }
-
-        return true;
+        return _frame != nullptr;
     }
 
     // 获取视频流索引
@@ -192,7 +185,7 @@ public:
 
     // 获取视频宽度
     int get_width() const {
-        if (_codec_context) {
+        if (_codec_context != nullptr) {
             return _codec_context->width;
         }
         return 0;
@@ -200,7 +193,7 @@ public:
 
     // 获取视频高度
     int get_height() const {
-        if (_codec_context) {
+        if (_codec_context != nullptr) {
             return _codec_context->height;
         }
         return 0;
@@ -208,7 +201,7 @@ public:
 
     // 获取视频帧率
     double get_fps() const {
-        if (_format_context && _video_stream_index >= 0) {
+        if ((_format_context != nullptr) && _video_stream_index >= 0) {
             AVRational rational = _format_context->streams[_video_stream_index]->avg_frame_rate;
             if (rational.den != 0) {
                 return static_cast<double>(rational.num) / rational.den;
@@ -219,12 +212,12 @@ public:
 
     // 转换帧格式为RGB24
     uint8_t* convert_to_rgb24() {
-        if (!_frame) {
+        if (_frame == nullptr) {
             return nullptr;
         }
 
         // 分配RGB帧
-        if (!_rgb_frame) {
+        if (_rgb_frame == nullptr) {
             _rgb_frame = av_frame_alloc();
             _rgb_frame->format = AV_PIX_FMT_RGB24;
             _rgb_frame->width = _codec_context->width;
@@ -233,7 +226,7 @@ public:
         }
 
         // 初始化SWS上下文
-        if (!_sws_context) {
+        if (_sws_context == nullptr) {
             _sws_context = sws_getContext(_codec_context->width, _codec_context->height, _codec_context->pix_fmt,
                                           _codec_context->width, _codec_context->height, AV_PIX_FMT_RGB24, SWS_BILINEAR,
                                           nullptr, nullptr, nullptr);
