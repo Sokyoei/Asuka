@@ -81,6 +81,7 @@ agent = ["langchain", "langchain-community", "langchain-openai", "langchain-text
 # ```
 jupyter = ["jupyterlab", "jupytext"]
 roboflow = ["inference>=1.3.7", "supervision>=0.30.0", "trackers>=2.4.0"]
+label = ["x-anylabeling-cvhub>=4.3.4"]
 
 [project.scripts]
 ahri_asuka_webapp = "asuka.web.main:main"
@@ -189,7 +190,17 @@ testpaths = ["tests"]
 pythonVersion = "3.12"
 ignore = ["typings"]
 typeCheckingMode = "basic"
-exclude = ["**/node_modules", "**/__pycache__", "**/.*", ".venv", "learning/opencv_learning/learnopencv"]
+exclude = [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",
+    ".venv",
+    "learning/opencv_learning/learnopencv",
+    "learning/onnx_learning/onnxruntime-inference-examples",
+    "learning/tensorrt_learning/TensorRT",
+    "learning/tensorrt_learning/tensorrtx",
+    "learning/deepstream_learning",
+]
 
 [tool.jupytext]
 formats = "ipynb,py:percent"

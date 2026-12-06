@@ -28,7 +28,7 @@ ij_cmake_indent_size = 4
 ij_c_tag_prefix_of_block_comment = at
 ij_c_tag_prefix_of_line_comment = at
 
-[*.{sln}]
+[*.sln]
 end_of_line = crlf
 
 [*.{slnx,vcxproj,vcxproj.filters}]
@@ -46,8 +46,8 @@ tab_width = 4
 [*.{yaml,yml,clang-format,clang-tidy,clangd}]
 indent_size = 2
 
-[{package,tsconfig,jsconfig,biome}.json]
+[*.{html,css,js,ts,json,vue,jsx,tsx,mjs,cjs,mts,cts}]
 indent_size = 2
 
-[*.{html,css,js,ts,json,vue,jsx,tsx,yml,yaml,mjs,cjs,mts,cts}]
-indent_size = 2
+[{CMakePresets,CMakeUserPresets}.json]
+indent_size = 4
