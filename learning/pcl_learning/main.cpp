@@ -1,13 +1,16 @@
 #include <iostream>
 
+#ifdef _WIN32
+#define NOMINMAX
+#include <Windows.h>
+#endif
+
 #include <pcl/common/transforms.h>
 #include <pcl/filters/voxel_grid.h>
 #include <pcl/point_types.h>
 #include <pcl/visualization/pcl_visualizer.h>
 
-#ifdef _WIN32
-#include <Windows.h>
-#endif
+#include <Asuka/pcl_utils.hpp>
 
 int main(int argc, char const* argv[]) {
 #ifdef _WIN32
