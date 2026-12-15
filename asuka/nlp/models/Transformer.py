@@ -8,7 +8,7 @@ import math
 import torch
 from torch import Tensor, nn
 
-from .MultiHeadAttention import MultiHeadAttention
+from asuka.nn import MultiHeadAttention
 
 
 class PositionalEncoding(nn.Module):
