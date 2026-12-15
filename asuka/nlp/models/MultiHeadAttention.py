@@ -2,12 +2,23 @@
 多头注意力机制
 """
 
+import torch
 from torch import Tensor, nn
 
 
 class MultiHeadAttention(nn.Module):
+    r"""
+    $MultiHead(Q, K, V) = Concat(head_1, ..., head_H)W^O$<br>
+    $head_i = softmax(\frac{QW^Q_i(KW^K_i)^T)}{\sqrt{d_k}})VW^V_i$
 
-    def __init__(self, dim: int, n_head: int, dk: int, dv: int):
+    Args:
+        dim: 输入/输出维度
+        n_head: 头数
+        dk: 每个头的 Q/K 维度
+        dv: 每个头的 V 维度
+    """
+
+    def __init__(self, dim: int, n_head: int, dk: int, dv: int) -> None:
         super().__init__()
         self.n_head = n_head  # 注意力头个数
         self.dk = dk
@@ -21,24 +32,41 @@ class MultiHeadAttention(nn.Module):
 
         self.out_proj = nn.Linear(n_head * dv, dim)
 
-    def forward(self, x: Tensor):
-        batch_size, seq_len, dim = x.shape  # noqa: RUF059
+    def forward(
+        self,
+        query: Tensor,
+        key: Tensor | None = None,
+        value: Tensor | None = None,
+        mask: Tensor | None = None,  # dtype=torch.bool; True=保留，可广播到 [N, H, Lq, Lk]
+    ) -> Tensor:
+        if key is None:
+            key = query
+        if value is None:
+            value = key
 
-        q: Tensor = self.q(x)
-        k: Tensor = self.k(x)
-        v: Tensor = self.v(x)
+        batch_size, Lq = query.shape[:2]
+        Lk = key.shape[1]
 
-        # [N x seq_len x dim] -> [N x seq_len x n_head x dk] -> [N x n_head x seq_len x dk]
-        q = q.view(batch_size, seq_len, self.n_head, self.dk).transpose(1, 2)
-        k = k.view(batch_size, seq_len, self.n_head, self.dk).transpose(1, 2)
-        v = v.view(batch_size, seq_len, self.n_head, self.dv).transpose(1, 2)
+        q: Tensor = self.q(query)  # [N, Lq, n_head * dk]
+        k: Tensor = self.k(key)  # [N, Lk, n_head * dk]
+        v: Tensor = self.v(value)  # [N, Lk, n_head * dv]
+
+        # [N, L, dim] -> [N, L, n_head, dk] -> [N, n_head, L, dk]
+        q = q.view(batch_size, Lq, self.n_head, self.dk).transpose(1, 2)
+        k = k.view(batch_size, Lk, self.n_head, self.dk).transpose(1, 2)
+        v = v.view(batch_size, Lk, self.n_head, self.dv).transpose(1, 2)
 
         attn: Tensor = (q @ k.transpose(-2, -1)) * self.scale
+
+        if mask is not None:
+            # finfo.min 而非 -inf: 防止整行被 mask 时 softmax 出现 nan
+            attn = attn.masked_fill(~mask, torch.finfo(attn.dtype).min)
+
         attn = attn.softmax(dim=-1)
         out = attn @ v
 
-        # [N x n_head x seq_len x dv] -> [N x seq_len x n_head*dv]
-        out = out.transpose(1, 2).contiguous().view(batch_size, seq_len, self.n_head * self.dv)
+        # [N, n_head, L, dv] -> [N, L, n_head*dv]
+        out = out.transpose(1, 2).contiguous().view(batch_size, Lq, self.n_head * self.dv)
 
         out = self.out_proj(out)
         return out
