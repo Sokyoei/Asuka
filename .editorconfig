@@ -49,5 +49,5 @@ indent_size = 2
 [*.{html,css,js,ts,json,vue,jsx,tsx,mjs,cjs,mts,cts}]
 indent_size = 2
 
-[{CMakePresets,CMakeUserPresets}.json]
+[{CMakePresets,CMakeUserPresets,settings,launch,c_cpp_properties}.json]
 indent_size = 4
