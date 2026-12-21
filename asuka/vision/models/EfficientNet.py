@@ -12,8 +12,7 @@ from typing import Literal
 import torch
 from torch import Tensor, nn
 
-from asuka.nn import Conv
-from asuka.nn.conv import DWConv
+from asuka.nn import Conv, DWConv
 
 
 def stochastic_depth(input: Tensor, p: float, mode: Literal["batch", "row"], training: bool = True):
