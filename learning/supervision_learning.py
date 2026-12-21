@@ -29,6 +29,8 @@ from asuka.config import settings
 # %%
 model = YOLO(settings.MODELS_DIR / "yolo26n.pt")
 image = cv2.imread(str(ASSETS / "bus.jpg"))
+if image is None:
+    raise ValueError("Image not found")
 results = model(image)
 detections = sv.Detections.from_ultralytics(results[0])
 
