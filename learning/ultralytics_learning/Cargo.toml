@@ -1,0 +1,12 @@
+[package]
+name = "ultralytics_learning"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+authors.workspace = true
+license-file.workspace = true
+
+[dependencies]
+ultralytics-inference.workspace = true
+asuka.workspace = true
+log.workspace = true

@@ -1,5 +1,11 @@
 [workspace]
-members = ["crates/*"]
+members = [
+    "crates/*",
+    "learning/burn_learning",
+    "learning/candle_learning",
+    "learning/onnx_learning",
+    "learning/ultralytics_learning",
+]
 resolver = "2"
 
 [workspace.package]
@@ -11,3 +17,20 @@ authors = ["Sokyoei"]
 license-file = "LICENSE"
 
 [workspace.dependencies]
+asuka = { path = "crates/asuka" }
+# framework
+burn = { version = "0.22", default-features = false }
+candle-core = { git = "https://github.com/huggingface/candle.git", rev = "e3e84bdddd7166561f862054a54a82fa49bde1b8", default-features = false }
+candle-nn = { git = "https://github.com/huggingface/candle.git", rev = "e3e84bdddd7166561f862054a54a82fa49bde1b8", default-features = false }
+candle-transformers = { git = "https://github.com/huggingface/candle.git", rev = "e3e84bdddd7166561f862054a54a82fa49bde1b8", default-features = false }
+# inference
+ort = { version = "2.0.0-rc15", default-features = false }
+ultralytics-inference = { version = "0.0.71", default-features = false }
+# utils
+thiserror = "2"
+anyhow = "1.0"
+# logging
+log = "0.4"
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "tracing-log"] }

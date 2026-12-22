@@ -1,0 +1,11 @@
+[package]
+name = "burn_learning"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+authors.workspace = true
+license-file.workspace = true
+
+[dependencies]
+burn = { workspace = true, features = ["flex"] }
+log.workspace = true
