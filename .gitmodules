@@ -29,3 +29,6 @@
 [submodule "learning/llm_learning/minimind"]
 	path = learning/llm_learning/minimind
 	url = https://github.com/jingyaogong/minimind
+[submodule "learning/llm_learning/minimind-v"]
+	path = learning/llm_learning/minimind-v
+	url = https://github.com/jingyaogong/minimind-v
