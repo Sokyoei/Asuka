@@ -1,5 +1,5 @@
 """
-config form envioronment variables and .env file
+config form environment variables and .env file
 """
 
 import sys
@@ -29,6 +29,14 @@ class Settings(BaseSettings):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+
+    # API Keys
+    OPENROUTER_API_KEY: str = ""
+    DEEPSEEK_API_KEY: str = ""
+    SILICONFLOW_API_KEY: str = ""
+    MODELSCOPE_API_KEY: str = ""
+    ZHIPU_API_KEY: str = ""
+    ULTRALYTICS_API_KEY: str = ""
 
     model_config = SettingsConfigDict(
         env_file=[ASUKA_ROOT / ".env", ASUKA_ROOT / ".env.dev", ASUKA_ROOT / ".env.prod"],

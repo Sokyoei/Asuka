@@ -43,3 +43,4 @@ annotated_image = label_annotator.annotate(scene=annotated_image, detections=det
 rgb_image = cv2.cvtColor(annotated_image, cv2.COLOR_BGR2RGB)
 plt.imshow(rgb_image)
 plt.axis("off")
+plt.show()
