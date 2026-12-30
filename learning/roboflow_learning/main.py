@@ -20,6 +20,7 @@ import numpy as np
 import supervision as sv
 from numpy.typing import NDArray
 from ultralytics import ASSETS, YOLO
+from ultralytics.engine.results import Results
 
 from asuka.config import settings
 
@@ -32,6 +33,7 @@ image = cv2.imread(str(ASSETS / "bus.jpg"))
 if image is None:
     raise ValueError("Image not found")
 results = model(image)
+results = cast(list[Results], results)
 detections = sv.Detections.from_ultralytics(results[0])
 
 box_annotator = sv.BoxAnnotator()
